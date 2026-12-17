@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практична робота № 15 — Мій вебсайт</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f0f4f8;
+            color: #24292e;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        header {
+            background-color: #24292e;
+            color: #ffffff;
+            padding: 24px 16px;
+            text-align: center;
+        }
+        header h1 {
+            margin-bottom: 14px;
+            font-size: 26px;
+        }
+        nav a {
+            color: #c9d1d9;
+            text-decoration: none;
+            margin: 0 10px;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-block;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        nav a:hover,
+        nav a.active {
+            background-color: #30363d;
+            color: #58a6ff;
+        }
+        main {
+            flex: 1;
+            padding: 40px 16px;
+        }
+        .card {
+            background: #ffffff;
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            line-height: 1.6;
+        }
+        .card h2 {
+            margin-bottom: 14px;
+            color: #0969da;
+        }
+        .card p {
+            margin-bottom: 12px;
+        }
+        .card ul {
+            padding-left: 22px;
+            margin-bottom: 12px;
+        }
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        .status-badge {
+            display: inline-block;
+            background-color: #dafbe1;
+            color: #1a7f37;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+        footer {
+            text-align: center;
+            padding: 16px;
+            font-size: 14px;
+            color: #57606a;
+            background-color: #e6ebf1;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Мій перший вебсайт</h1>
+        <nav>
+            <a onclick="showPage('home', this)" class="active">Головна</a>
+            <a onclick="showPage('about', this)">Про проєкт</a>
+            <a onclick="showPage('contacts', this)">Контакти</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="card page active">
+            <h2>Практична робота № 15</h2>
+            <p>Цей вебсайт створено та опубліковано за допомогою сервісу <strong>GitHub Pages</strong>.</p>
+            <p>Скористайтеся меню зверху, щоб перейти на інші розділи та перевірити коректність відображення всіх сторінок проєкту.</p>
+            <span class="status-badge">✓ Сайт успішно працює</span>
+        </section>
+
+        <section id="about" class="card page">
+            <h2>Про проєкт</h2>
+            <p>Вебсайт містить усе необхідне в одному файлі <code>index.html</code>, що дозволяє зручно завантажити його на GitHub без ризику втратити стилі або сторінки:</p>
+            <ul>
+                <li>Навігаційне меню з перемиканням між розділами.</li>
+                <li>Адаптивне оформлення за допомогою CSS.</li>
+                <li>Інтерактивне перемикання сторінок на JavaScript.</li>
+            </ul>
+        </section>
+
+        <section id="contacts" class="card page">
+            <h2>Контакти</h2>
+            <p>Якщо ви бачите цей текст і оформлення збереглося, публікація через <strong>GitHub Pages</strong> виконана правильно.</p>
+            <p><strong>Навчальний рік:</strong> 2026</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Навчальний проєкт з інформатики</p>
+    </footer>
+
+    <script>
+        function showPage(pageId, element) {
+            document.querySelectorAll('.page').forEach(function(page) {
+                page.classList.remove('active');
+            });
+            document.querySelectorAll('nav a').forEach(function(link) {
+                link.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            element.classList.add('active');
+        }
+    </script>
+</body>
+</html>
